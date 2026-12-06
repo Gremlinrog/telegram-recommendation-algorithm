@@ -1,0 +1,10 @@
+hook,weighted_percent,margin_95pp,paired_percent,paired_margin_95pp
+"Fact, event or result",39.3,5.6,37.1,7.7
+Personal experience or scene,16.6,4.5,16.9,6.2
+"Guide, analysis or collection",12.3,3.5,9.6,4.5
+Address or invitation,9.3,3.7,11.4,5.9
+Opinion or prediction,8.5,3.2,8.9,4.5
+Question or puzzle,7.5,2.5,7.4,4.2
+Humor or irony,3.1,2.2,5.3,4.1
+Quotation,2.8,1.6,3.1,2.4
+Other or unclear,0.5,0.7,0.2,0.0

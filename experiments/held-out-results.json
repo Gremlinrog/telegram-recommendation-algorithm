@@ -1,0 +1,30 @@
+{
+  "age": {
+    "roc_auc": 0.6352946319286589,
+    "average_precision": 0.08753863323565304,
+    "brier": 0.06362465981979212,
+    "top_decile_hits": 14,
+    "top_decile_posts": 91
+  },
+  "length": {
+    "roc_auc": 0.6590968700821822,
+    "average_precision": 0.10515272094683724,
+    "brier": 0.05937808260452328,
+    "top_decile_hits": 4,
+    "top_decile_posts": 91
+  },
+  "age_length": {
+    "roc_auc": 0.7800096170659205,
+    "average_precision": 0.17214908112308855,
+    "brier": 0.05722026900896484,
+    "top_decile_hits": 15,
+    "top_decile_posts": 91
+  },
+  "full": {
+    "roc_auc": 0.7524916943521596,
+    "average_precision": 0.14867417440748867,
+    "brier": 0.058891409029777526,
+    "top_decile_hits": 14,
+    "top_decile_posts": 91
+  }
+}
