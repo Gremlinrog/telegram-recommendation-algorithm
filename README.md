@@ -105,6 +105,17 @@ python3 src/feed.py --account reader-a
 python3 src/feed.py --account reader-b
 ```
 
+**See what changes when one subscription changes.** Run `python3 src/feed.py --account reader-a --compare reader-b` to see both ranks and the topic bonus for each post. Four of the five posts remain in the feed, but the lead story changes.
+
+| Post | Crypto subscriber | Bond subscriber |
+|---|---:|---:|
+| Bond yields after the auction | 4 | 1 |
+| Stablecoin supply rises | 1 | 4 |
+| Costs of refinancing | Below cutoff | 3 |
+| How validators earn fees | 3 | Below cutoff |
+
+These are simulated ranks for the fictional demo accounts. The measured study results are in [findings.md](findings.md).
+
 A’s first three results are “Stablecoin supply rises”, “Exchange volumes this week” and “How validators earn fees”. B gets “Bond yields after the auction”, “Food prices in November” and “Costs of refinancing”. Each JSON result includes the channel, membership flag, matching topics, base score and topic bonus.
 
 **How the simulation works.** The input supplies accounts, channel topics and a pool of public posts. The simulator removes previously seen posts and muted channels. It fits the study’s age-and-length model on the 873-post panel, then adds 0.10 for a topic shared with an explicit interest or a subscribed channel. It sorts by the combined score and takes up to two posts per channel until the feed is full. With no interests or subscriptions, the base score determines the initial order.
