@@ -10,8 +10,11 @@ UTF-8 CSV files have headers, comma delimiters, decimal points and empty cells f
 | [hour.csv](hour.csv) | Eligible post at the first scan, with a one-hour outcome | post_id | 873 |
 | [matched.csv](matched.csv) | Pair of publications in one channel | case_post_id, control_post_id | 25 |
 | [hook-estimates.csv](hook-estimates.csv) | Manually calibrated opening category | hook | 9 |
+| [crypto-economics.jsonl](crypto-economics.jsonl) | Unique topical post across the complete collection | id | 2,300 |
 | [examples.jsonl](examples.jsonl) | Selected economics or crypto post from the original study | example_id; joins on post_id | 25 |
 | [gremlin-posts.jsonl](gremlin-posts.jsonl) | Selected economics or crypto post from the December 5 feed | example_id (G prefix) | 226 |
+
+The [full-collection summary](all-posts-summary.json) gives deduplicated counts and descriptive statistics for every topic across all three accounts and the archived history pages. See the [denominators and definitions](../methodology.md#all-collected-posts-december-2-and-5).
 
 ### Feed records
 
@@ -39,6 +42,39 @@ These attributes overlap. Lexical rules were applied to the source language; mul
 - **matched:** suffixes case and control identify the outcome side. fr and rr mean forwards or ordinary reactions divided by views, expressed as percentages. Both posts' counters come from the same history scan before the case appeared.
 - **hook-estimates:** weighted_percent is the full-feed estimate; margin_95pp is its approximate 95% margin in percentage points. The paired columns refer to the synchronized feed subset.
 
+### Crypto and economics texts
+
+We screened all 9,572 unique publications from the three account feeds and the archived channel histories. The [JSON Lines file](crypto-economics.jsonl) contains the 2,300 publications identified by the screen, including the 251 earlier examples. Each line is a separate JSON object.
+
+| Editorial topic | Posts |
+|---|---:|
+| Crypto | 1,061 |
+| Economics and finance | 1,239 |
+
+| Where the post was observed | Posts |
+|---|---:|
+| Recommendations only | 1,269 |
+| Channel history only | 1,006 |
+| Both | 25 |
+
+The crypto category includes digital assets, blockchain projects, trading, markets and regulation. Economics and finance includes prices, wages, public budgets, taxes, investment, credit, housing markets and the financial side of running a business. Each post has one primary topic. Incidental prices, company names in job listings, sponsorships and news about an AI model’s token count do not qualify on their own.
+
+The screen combined multilingual text embeddings, topic vocabulary and a review of ambiguous cases. We checked channel histories for missed market shorthand and checked similarly worded posts across channels. Short captions, irony and mixed-topic posts still leave room for classification errors. Of the 9,572 posts, 401 lacked usable wording after checking captions, poll text and archived attachment metadata. In 384 of those cases no caption or attachment text was available. The photos and videos themselves were not transcribed. The other 6,871 records with readable wording were outside the final selection.
+
+| Field | How to use it |
+|---|---|
+| id | Unique corpus ID. The same publication appears once, including albums and items seen in multiple sources. |
+| topic | Primary editorial topic, either `crypto` or `economics and finance`. |
+| in_recommendations, in_channel_history | Independent observation flags. A post seen in a history scan alone has an unknown recommendation outcome outside the recorded feeds. |
+| in_gremlin_feed | Whether the Gremlin account received the post. This is a subset of recommendations. |
+| study_post_id | Join to the earlier numeric tables where available. |
+| earlier_example_id | Join a numeric value to examples.jsonl or a G-prefixed string to gremlin-posts.jsonl. Null indicates a newly included text. |
+| text_source | The archived body or caption for 2,285 posts, a poll for 10, a link preview for four, and a caption with a poll for one. |
+| text_en | English reading text with line breaks. Links, contacts, wallet addresses and local geographical references may appear as bracketed placeholders. |
+| text_treatment | Present on three abridged accounts of a market incident. |
+
+The posts preserve the authors’ claims, which may be inaccurate. Use the source measurement tables for character lengths and formatting. The two older example files below remain available for their original research joins.
+
 ### Example selection and privacy
 
 The original study contributes 25 economics and crypto texts selected from the 100 examples with reviewed opening labels. Their original example, post and channel identifiers are preserved so readers can look up the measurements. The numeric tables and figures cover the wider study across topics.
@@ -47,4 +83,4 @@ The December 5 collection contributes 226 selected texts from 400 unique deliver
 
 Each record has a broad editorial topic and an English reading text in `text_en`. Texts may be condensed; local references, links, promotional footers and identifying details have been removed or generalized. Figures, predictions and allegations in individual posts reflect what the authors wrote. The research did not independently verify them. Use the original measurement columns for lengths and formatting. The language of the reading text cannot be used to reconstruct the feed’s language mix.
 
-**Scope of the license.** The repository license covers Gremlin's original code and written analysis. The grant excludes third-party post text in the examples. The numeric tables are supplied for reproducible analysis; no rights in the underlying third-party posts are granted by distributing the tables.
+**Scope of the license.** The repository license covers Gremlin's original code and written analysis. The grant excludes third-party post text in the JSON Lines files. The numeric tables are supplied for reproducible analysis; no rights in the underlying third-party posts are granted by distributing the tables.

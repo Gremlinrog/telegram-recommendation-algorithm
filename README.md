@@ -1,13 +1,43 @@
 # Inside Telegram’s Recommendation Algorithm
 
 **Gremlin Research · December 2026**  
-**4,259 unique recommended posts · 2,607 channels · 2 observer accounts**
+**9,572 unique posts across all topics · 3 observer accounts**
+
+## Findings across all 9,572 posts
+
+Three accounts received 4,654 distinct recommendations from 2,746 channels. Six history scans of 60 channels returned 5,037 distinct posts. We counted the 119 posts present in both sources once in the full collection.
+
+![Formatting and media in recommended and history-only posts from the same channels](charts/same-channel-comparison.png)
+
+**Within the same 60 channels**, recommended posts averaged **56.7% with bold text**, compared with **44.5%** among other posts. The typical post length was **840 vs. 567 characters**, averaging each channel’s median. Each channel contributes equally to both sides. Posts captured in both sources count once on the recommended side. “History only” means we never observed the post in the sampled feeds. Publication ages can still differ.
+
+### Full archive, including channels observed in only one source
+
+![Share of all 9,572 unique posts with each feature](charts/full-archive.png)
+
+| Measure | All 9,572 posts | 4,654 recommended posts | 5,037 channel-history posts |
+|---|---:|---:|---:|
+| Median length, characters | 418 | 514.5 | 335 |
+| Mean length, characters | 740.8 | 809.7 | 677.7 |
+| Photo | 50.0% | 54.6% | 45.6% |
+| Video | 13.9% | 13.3% | 14.5% |
+| Blank line between paragraphs | 77.4% | 85.3% | 70.4% |
+| Bold text | 48.2% | 56.2% | 40.9% |
+| Link | 49.8% | 55.0% | 44.9% |
+
+**The median post was 418 characters long.** Longer posts pulled the mean up to 741. The length figures include 421 publications with no text or caption. Half of all posts included a photo. Albums could contain both photos and video.
+
+**Bold text and paragraph breaks showed the largest differences between sources.** Bold appeared 15.3 percentage points more often in the feed, and blank lines appeared 14.9 points more often. Photos and links were also more common among recommendations. The source groups differed in both channel coverage and age. At first timed observation, the median feed post was about five hours old. The median history post was about ten days old. These comparisons alone cannot establish what Telegram rewards. [Full collection statistics](data/all-posts-summary.json) · [Sampling method](methodology.md#all-collected-posts-december-2-and-5)
+
+**The topic screen identified 2,300 posts about crypto, economics or finance** across the collection (24.0%). It assigned 1,061 to crypto and 1,239 to economics and finance. For 401 posts, the archive contained too little wording to determine a topic. [English texts and source flags](data/crypto-economics.jsonl)
+
+## Which posts appeared within the next hour?
 
 How often does an ordinary channel post turn up in Telegram’s *For You* feed? On December 2 we collected recommendations from two accounts, opened the histories of 60 channels and watched the feed for another hour. Of 873 eligible posts in those histories, 56 appeared. Posts of **281–1,000 characters appeared in 28 of 233 cases (12.0%)**, versus **18 of 340 (5.3%)** for posts of 40–280 characters.
 
 ![One-hour appearance rates by post length](charts/post-length.png)
 
-### Eight findings
+### Eight findings from the December 2 two-account study
 
 | Question | What the sample shows |
 |---|---|
