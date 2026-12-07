@@ -1,6 +1,6 @@
 # A testable hypothesis for the For You feed
 
-**Status: proposed architecture, version 0.1.** The research interface exposes the returned items, their positions and public counters. The following internal stages are hypotheses about one possible implementation. Our experimental scorer only approximates the chance of observing a particular channel post during a one-hour window.
+**Status: proposed architecture, version 0.1.** The research interface exposes the returned items, their positions and public counters. The following stages are hypotheses about one possible implementation. The [runnable simulator](src/feed.py) takes an account and a supplied pool of public posts through eligibility filtering, scoring and channel diversification. Our experimental scorer only approximates the chance of observing a particular channel post during a one-hour window.
 
 ```mermaid
 flowchart LR

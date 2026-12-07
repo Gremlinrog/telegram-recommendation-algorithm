@@ -1,5 +1,7 @@
 # What gets recommended on Telegram?
 
+[Run the feed simulator](#run-the-feed-simulator) · [Read the findings as a standalone post](findings.md)
+
 We tracked **9,572 Telegram posts** across three accounts. Within the same 60 channels, **57% of recommended posts used bold text**, compared with **45% of other posts** from those channels. Paragraph breaks showed an even larger gap (89% vs. 75%). Video was slightly less common in recommendations (13% vs. 14%).
 
 ![Formatting and media in recommended and history-only posts from the same channels](charts/same-channel-comparison.png)
@@ -92,3 +94,21 @@ All inputs are bundled. These commands work offline once the dependencies are in
 - [Validation results and next experiments](experiments/README.md) · [Figures](charts/)
 
 **Release scope.** This is an independent observational study. Software and original analysis are released under the [MIT license](LICENSE). See the [data notes](data/README.md) for the scope of the license for post examples.
+
+## Run the feed simulator
+
+Give two readers the same nine fictional public posts and change just one subscription. Reader A follows a crypto channel. Reader B follows a bond channel. Both readers have the same seen and muted lists. Run from the repository root:
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 src/feed.py --account reader-a
+python3 src/feed.py --account reader-b
+```
+
+A’s first three results are “Stablecoin supply rises”, “Exchange volumes this week” and “How validators earn fees”. B gets “Bond yields after the auction”, “Food prices in November” and “Costs of refinancing”. Each JSON result includes the channel, membership flag, matching topics, base score and topic bonus.
+
+**How the simulation works.** The input supplies accounts, channel topics and a pool of public posts. The simulator removes previously seen posts and muted channels. It fits the study’s age-and-length model on the 873-post panel, then adds 0.10 for a topic shared with an explicit interest or a subscribed channel. It sorts by the combined score and takes up to two posts per channel until the feed is full. With no interests or subscriptions, the base score determines the initial order.
+
+The 0.10 bonus and two-post cap are illustrative design choices. The combined score is an ordering value. Only the base model was evaluated on held-out channels (ROC AUC 0.78 for an appearance on either account). We have no measurements of Telegram’s internal weights or per-reader relevance scores. The simulator imposes no quota for unsubscribed channels.
+
+Edit the [example inputs](experiments/feed-demo.json) or supply your own with `--input scenario.json --account NAME --limit 10`. [Feed code](src/feed.py) · [Base model](src/rank.py) · [Architecture hypotheses](architecture.md)

@@ -1,0 +1,137 @@
+{
+  "accounts": {
+    "reader-a": {
+      "subscriptions": [
+        "ledger"
+      ],
+      "interests": [],
+      "muted": [
+        "science"
+      ],
+      "seen": [
+        "p9"
+      ]
+    },
+    "reader-b": {
+      "subscriptions": [
+        "bonds"
+      ],
+      "interests": [],
+      "muted": [
+        "science"
+      ],
+      "seen": [
+        "p9"
+      ]
+    }
+  },
+  "channel_topics": {
+    "ledger": [
+      "crypto"
+    ],
+    "chains": [
+      "crypto"
+    ],
+    "bonds": [
+      "economics"
+    ],
+    "prices": [
+      "economics"
+    ],
+    "science": [
+      "science"
+    ]
+  },
+  "posts": [
+    {
+      "id": "p1",
+      "title": "Stablecoin supply rises",
+      "channel": "ledger",
+      "topics": [
+        "crypto"
+      ],
+      "age_at_start_hours": 4.333333333333333,
+      "chars": 470
+    },
+    {
+      "id": "p2",
+      "title": "Bond yields after the auction",
+      "channel": "bonds",
+      "topics": [
+        "economics"
+      ],
+      "age_at_start_hours": 4.666666666666667,
+      "chars": 490
+    },
+    {
+      "id": "p3",
+      "title": "Exchange volumes this week",
+      "channel": "chains",
+      "topics": [
+        "crypto"
+      ],
+      "age_at_start_hours": 5.0,
+      "chars": 510
+    },
+    {
+      "id": "p4",
+      "title": "Food prices in November",
+      "channel": "prices",
+      "topics": [
+        "economics"
+      ],
+      "age_at_start_hours": 5.333333333333333,
+      "chars": 530
+    },
+    {
+      "id": "p5",
+      "title": "A new satellite enters orbit",
+      "channel": "science",
+      "topics": [
+        "science"
+      ],
+      "age_at_start_hours": 5.666666666666667,
+      "chars": 550
+    },
+    {
+      "id": "p6",
+      "title": "How validators earn fees",
+      "channel": "chains",
+      "topics": [
+        "crypto"
+      ],
+      "age_at_start_hours": 6.0,
+      "chars": 570
+    },
+    {
+      "id": "p7",
+      "title": "Liquidity across exchanges",
+      "channel": "chains",
+      "topics": [
+        "crypto"
+      ],
+      "age_at_start_hours": 6.333333333333334,
+      "chars": 590
+    },
+    {
+      "id": "p8",
+      "title": "Costs of refinancing",
+      "channel": "prices",
+      "topics": [
+        "economics"
+      ],
+      "age_at_start_hours": 6.666666666666666,
+      "chars": 610
+    },
+    {
+      "id": "p9",
+      "title": "Weekly index recap",
+      "channel": "bonds",
+      "topics": [
+        "economics"
+      ],
+      "age_at_start_hours": 7.0,
+      "chars": 630
+    }
+  ]
+}
