@@ -2,6 +2,8 @@
 
 [Candidate retrieval](src/retrieval.py) → [Ranking and feed assembly](src/feed.py) · [Run the simulator](#run-the-feed-simulator) · [Read the findings as a standalone post](findings.md)
 
+[Download the fitted weights and experiment results (JSON)](https://github.com/Gremlinrog/telegram-recommendation-algorithm/raw/refs/heads/main/experiments/weights.json) · [Reproduce the results](src/weights.py)
+
 We tracked **9,572 Telegram posts** across three accounts. Within the same 60 channels, **57% of recommended posts used bold text**, compared with **45% of other posts** from those channels. Paragraph breaks showed an even larger gap (89% vs. 75%). Video was slightly less common in recommendations (13% vs. 14%).
 
 ![Formatting and media in recommended and history-only posts from the same channels](charts/same-channel-comparison.png)
