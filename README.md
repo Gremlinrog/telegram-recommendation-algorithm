@@ -20,6 +20,19 @@ Recommended posts were also longer. Averaging the median length within each chan
 
 [Download the standalone findings](https://raw.githubusercontent.com/Gremlinrog/telegram-recommendation-algorithm/main/data/subscription-findings.md) · [View the counts and methodology](data/subscription-findings.md)
 
+## Could earlier feeds predict the next ten posts?
+
+We replayed 83 synchronized rounds. Round one seeded the catalog. In each of the next 82 rounds we generated ten predictions per account from posts previously seen by either account, then compared them with the first ten delivered publications. Both forecasts used only earlier rounds. Each matching post earns one hit regardless of its position.
+
+| Account | Delivered slots tested | Already in catalog | Hits by recency | Hits by pooled frequency | Hits by account frequency |
+|---|---:|---:|---:|---:|---:|
+| A | 812 | 296 (36.5%) | 0 | 0 | 0 |
+| B | 812 | 251 (30.9%) | 3 | 0 | 0 |
+
+Recency ranks by last delivery. Pooled frequency counts earlier account-round appearances. Account frequency first ranks by that reader’s own earlier appearances, then by pooled frequency. The catalog excludes fresh discoveries until their first synchronized delivery. Coverage measures that constraint directly. These are retrospective repeat-prediction baselines for two accounts over one session. Differences can reflect feed rotation as well as account preferences.
+
+[Every forecast and actual post ID](experiments/feed-replay.json) · [Reproduce with Python](src/replay.py)
+
 ## Findings across all 9,572 posts
 
 Three accounts received 4,654 distinct recommendations from 2,746 channels. Six history scans of 60 channels returned 5,037 distinct posts. We counted the 119 posts present in both sources once in the full collection.
