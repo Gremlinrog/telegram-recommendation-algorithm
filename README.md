@@ -53,7 +53,7 @@ Three accounts received 4,654 distinct recommendations from 2,746 channels. Six 
 
 **Bold text and paragraph breaks showed the largest differences between sources.** Bold appeared 15.3 percentage points more often in the feed, and blank lines appeared 14.9 points more often. Photos and links were also more common among recommendations. The source groups differed in both channel coverage and age. At first timed observation, the median feed post was about five hours old. The median history post was about ten days old. These comparisons alone cannot establish what Telegram rewards. [Full collection statistics](data/all-posts-summary.json) · [Sampling method](methodology.md#all-collected-posts-december-2-and-5)
 
-**The topic screen identified 2,300 posts about crypto, economics or finance** across the collection (24.0%). It assigned 1,061 to crypto and 1,239 to economics and finance. For 401 posts, the archive contained too little wording to determine a topic. [English texts and source flags](data/crypto-economics.jsonl)
+**The topic screen identified 2,300 posts about crypto, economics or finance** across the collection (24.0%). It assigned 1,061 to crypto and 1,239 to economics and finance. For 401 posts, the archive contained too little wording to determine a topic. [Dataset and source flags](data/crypto-economics.jsonl)
 
 ## Which posts appeared within the next hour?
 
@@ -78,7 +78,7 @@ How often does an ordinary channel post turn up in Telegram’s *For You* feed? 
 
 On December 5 a third account received 400 distinct posts from 351 channels in 20 feed requests. It already followed the five channels when the first request went out. The language classifier assigned 374 posts to Russian, seven to other identified languages and 19 to unknown. It assigned zero to English. A bilingual post or short caption can still contain English.
 
-The [226 selected texts](data/gremlin-posts.jsonl) cover topics such as Bitcoin wallet labels, token unlocks, ETF flows and traders’ accounts of the sell-off. They are presented in English for reading. The 400-post count describes the complete feed sample. A measurement before subscribing would be needed to estimate a change from that starting point.
+The [226 selected texts](data/gremlin-posts.jsonl) cover topics such as Bitcoin wallet labels, token unlocks, ETF flows and traders’ accounts of the sell-off. The 400-post count describes the complete feed sample. A measurement before subscribing would be needed to estimate a change from that starting point.
 
 ### How well can we predict an appearance?
 
@@ -104,7 +104,7 @@ All inputs are bundled. These commands work offline once the dependencies are in
 - [Study design, cohort counts and limitations](methodology.md)
 - [Ranking signals and within-length comparisons](ranking-signals.md)
 - [Proposed architecture and ways to test it](architecture.md)
-- [English analysis notebook](notebooks/study.ipynb) · [Data dictionary](data/README.md)
+- [Analysis notebook](notebooks/study.ipynb) · [Data dictionary](data/README.md)
 - [226 crypto and economics posts from the Gremlin feed](data/gremlin-posts.jsonl) · [25 examples from the original study](data/examples.jsonl)
 - [Validation results and next experiments](experiments/README.md) · [Figures](charts/)
 

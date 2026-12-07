@@ -70,7 +70,7 @@ The screen combined multilingual text embeddings, topic vocabulary and a review 
 | study_post_id | Join to the earlier numeric tables where available. |
 | earlier_example_id | Join a numeric value to examples.jsonl or a G-prefixed string to gremlin-posts.jsonl. Null indicates a newly included text. |
 | text_source | The archived body or caption for 2,285 posts, a poll for 10, a link preview for four, and a caption with a poll for one. |
-| text_en | English reading text with line breaks. Links, contacts, wallet addresses and local geographical references may appear as bracketed placeholders. |
+| text_en | Post text with line breaks. Links, contacts, wallet addresses and local geographical references may appear as bracketed placeholders. |
 | text_treatment | Present on three abridged accounts of a market incident. |
 
 The posts preserve the authors’ claims, which may be inaccurate. Use the source measurement tables for character lengths and formatting. The two older example files below remain available for their original research joins.
@@ -81,6 +81,6 @@ The original study contributes 25 economics and crypto texts selected from the 1
 
 The December 5 collection contributes 226 selected texts from 400 unique deliveries to a third account. Ordinary subscriptions to five English-language crypto channels were already in place. The G-prefixed identifiers belong only to this collection. The two example files have different sampling frames. Pooling them to estimate the frequency of a topic or the effect of subscribing would give a misleading result.
 
-Each record has a broad editorial topic and an English reading text in `text_en`. Texts may be condensed; local references, links, promotional footers and identifying details have been removed or generalized. Figures, predictions and allegations in individual posts reflect what the authors wrote. The research did not independently verify them. Use the original measurement columns for lengths and formatting. The language of the reading text cannot be used to reconstruct the feed’s language mix.
+Each record has a broad editorial topic and a reading text in `text_en`. Texts may be condensed; local references, links, promotional footers and identifying details have been removed or generalized. Figures, predictions and allegations in individual posts reflect what the authors wrote. The research did not independently verify them. Use the original measurement columns for lengths and formatting. The language of the reading text cannot be used to reconstruct the feed’s language mix.
 
 **Scope of the license.** The repository license covers Gremlin's original code and written analysis. The grant excludes third-party post text in the JSON Lines files. The numeric tables are supplied for reproducible analysis; no rights in the underlying third-party posts are granted by distributing the tables.

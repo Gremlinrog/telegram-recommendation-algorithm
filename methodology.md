@@ -49,7 +49,7 @@ Each percentage uses all posts in its row. One album counts as one channel publi
 
 The median post was about five hours old at first timed feed observation, compared with about ten days in the returned history pages. The full histories therefore describe a different mix of posts and observation ages. The prospective comparison above uses 873 eligible posts from the first scan, including 56 later delivered within the hour. It has a defined observation window and a denominator for appearance rates.
 
-Topic did not determine eligibility for any row in this table. For the [English topical dataset](data/crypto-economics.jsonl), we screened all 9,572 unique posts across recommendations and channel histories. The screen identified 2,300 posts. The original 251 reading examples appear within that total. The [data dictionary](data/README.md#crypto-and-economics-texts) gives the topic criteria, source overlap and treatment of missing text. The [aggregate counts](data/all-posts-summary.json) include every topic.
+Topic did not determine eligibility for any row in this table. For the [topical dataset](data/crypto-economics.jsonl), we screened all 9,572 unique posts across recommendations and channel histories. The screen identified 2,300 posts. The original 251 reading examples appear within that total. The [data dictionary](data/README.md#crypto-and-economics-texts) gives the topic criteria, source overlap and treatment of missing text. The [aggregate counts](data/all-posts-summary.json) include every topic.
 
 ## Where the conclusions stop
 
