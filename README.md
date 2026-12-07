@@ -1,17 +1,18 @@
-# Inside Telegram’s Recommendation Algorithm
+# What gets recommended on Telegram?
 
-**Gremlin Research · December 2026**  
-**9,572 unique posts across all topics · 3 observer accounts**
+We tracked **9,572 Telegram posts** across three accounts. Within the same 60 channels, **57% of recommended posts used bold text**, compared with **45% of other posts** from those channels. Paragraph breaks showed an even larger gap (89% vs. 75%). Video was slightly less common in recommendations (13% vs. 14%).
+
+![Formatting and media in recommended and history-only posts from the same channels](charts/same-channel-comparison.png)
+
+*130 recommended posts · 4,918 history-only posts · each channel weighted equally*
+
+[Explore the data](data/README.md) · [Read the methodology](methodology.md)
+
+Recommended posts were also longer. Averaging the median length within each channel gave 840 characters for recommended posts and 567 for history-only posts. “History only” means the post never appeared in our recorded feeds. Posts could differ in age, so these gaps alone cannot establish what affects ranking.
 
 ## Findings across all 9,572 posts
 
 Three accounts received 4,654 distinct recommendations from 2,746 channels. Six history scans of 60 channels returned 5,037 distinct posts. We counted the 119 posts present in both sources once in the full collection.
-
-![Formatting and media in recommended and history-only posts from the same channels](charts/same-channel-comparison.png)
-
-**Within the same 60 channels**, recommended posts averaged **56.7% with bold text**, compared with **44.5%** among other posts. The typical post length was **840 vs. 567 characters**, averaging each channel’s median. Each channel contributes equally to both sides. Posts captured in both sources count once on the recommended side. “History only” means we never observed the post in the sampled feeds. Publication ages can still differ.
-
-### Full archive, including channels observed in only one source
 
 ![Share of all 9,572 unique posts with each feature](charts/full-archive.png)
 
