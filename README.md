@@ -95,6 +95,32 @@ All inputs are bundled. These commands work offline once the dependencies are in
 
 **Release scope.** This is an independent observational study. Software and original analysis are released under the [MIT license](LICENSE). See the [data notes](data/README.md) for the scope of the license for post examples.
 
+## What weights did we estimate?
+
+The target is whether either observer received a post in the following hour. Among 873 eligible posts, 56 appeared. We fitted logistic regressions and evaluated predictions on channels held out from training. The table gives coefficients from the final fit on the full panel.
+
+| Feature | Simulator base model | Extended model |
+|---|---:|---:|
+| Intercept | −3.310 | −3.333 |
+| Age in hours | −0.844 | −0.801 |
+| Text length in characters | +1.119 | +1.132 |
+| Forwards per 100 views | — | +0.098 |
+| Ordinary reactions per 100 views | — | +0.200 |
+| Has photo | — | −0.052 |
+| Held-out ROC AUC | 0.780 | 0.752 |
+| Held-out average precision | 0.172 | 0.149 |
+
+The base score is sigmoid(−3.310 − 0.844 × z_age + 1.119 × z_length). Each z is a standardized feature. We take log(1 + x) for numeric counts and rates, impute missing rates with the training median, then center and scale each column, including the binary photo flag. Coefficients describe changes in log odds per standard deviation. These associations depend on the sampled channels and time window.
+
+**Personalization experiment.** The simulator adds an assumed topic-match bonus to the base score before applying the channel cap. In the nine-post demo with the default retrieval budget, a zero bonus gives both readers the same top five. At +0.02 their first choices differ. The +0.05, +0.10 and +0.20 runs give identical orderings to one another for each reader. These scenarios illustrate sensitivity. Our observations cannot identify Telegram’s topic weight.
+
+```sh
+python3 src/weights.py
+python3 src/feed.py --compare reader-b --topic-weight 0.02
+```
+
+[Exact weights, preprocessing parameters, validation metrics and demo rankings](experiments/weights.json)
+
 ## Run the feed simulator
 
 Give two readers the same nine fictional public posts and change just one subscription. Reader A follows a crypto channel. Reader B follows a bond channel. Both readers have the same seen and muted lists. Run from the repository root:

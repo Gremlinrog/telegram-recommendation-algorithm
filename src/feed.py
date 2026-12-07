@@ -1,5 +1,6 @@
 """Simulate personalized discovery over a supplied pool of public posts."""
 import argparse
+import math
 import json
 from collections import Counter
 from pathlib import Path
@@ -13,7 +14,9 @@ TOPIC_BONUS = 0.10
 CHANNEL_LIMIT = 2
 
 
-def recommend(account, posts, channel_topics, panel, limit, *, trace=False, route_budget=50):
+def recommend(account, posts, channel_topics, panel, limit, *, trace=False, route_budget=50, topic_weight=TOPIC_BONUS):
+    if not math.isfinite(topic_weight) or topic_weight < 0:
+        raise ValueError("Topic weight must be finite and nonnegative.")
     interests = set(account["interests"])
     for channel in account["subscriptions"]:
         interests.update(channel_topics[channel])
@@ -43,7 +46,7 @@ def recommend(account, posts, channel_topics, panel, limit, *, trace=False, rout
     ranked = []
     for post, study_score in zip(candidates, base):
         matches = sorted(interests.intersection(post["topics"]))
-        bonus = TOPIC_BONUS if matches else 0
+        bonus = topic_weight if matches else 0
         ranked.append(dict(post=post["id"], title=post["title"], channel=post["channel"],
                            subscribed=post["channel"] in account["subscriptions"],
                            retrieved_by=sources[post["id"]], matched_topics=matches, study_score=float(study_score),
@@ -71,6 +74,7 @@ if __name__ == "__main__":
     parser.add_argument("--input", type=Path, default=ROOT / "experiments/feed-demo.json")
     parser.add_argument("--account", default="reader-a")
     parser.add_argument("--compare", metavar="ACCOUNT", help="Compare ranks and selection reasons with a second account.")
+    parser.add_argument("--topic-weight", type=float, default=TOPIC_BONUS, help="Assumed additive score bonus for a matched topic.")
     parser.add_argument("--route-budget", type=int, default=50, help="Maximum eligible posts per retrieval route.")
     parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
@@ -82,8 +86,8 @@ if __name__ == "__main__":
         parser.error("Unknown comparison account.")
     inputs = (scenario["posts"], scenario["channel_topics"], pd.read_csv(ROOT / "data/hour.csv"), args.limit)
     if args.compare:
-        before, left = recommend(accounts[args.account], *inputs, trace=True, route_budget=args.route_budget)
-        after, right = recommend(accounts[args.compare], *inputs, trace=True, route_budget=args.route_budget)
+        before, left = recommend(accounts[args.account], *inputs, trace=True, route_budget=args.route_budget, topic_weight=args.topic_weight)
+        after, right = recommend(accounts[args.compare], *inputs, trace=True, route_budget=args.route_budget, topic_weight=args.topic_weight)
         rows = {r["post"]: r for r in after + before}
         print(f"{args.account} -> {args.compare} | {len({r['post'] for r in before} & {r['post'] for r in after})} posts in both feeds")
         print("Before -> After | Topic bonus (before -> after) | Post")
@@ -92,4 +96,4 @@ if __name__ == "__main__":
             print(f"{a.get('rank', a['status'])} -> {b.get('rank', b['status'])} | "
                   f"{a.get('topic_bonus', 'n/a')} -> {b.get('topic_bonus', 'n/a')} | {row['title']}")
     else:
-        print(json.dumps(recommend(accounts[args.account], *inputs, route_budget=args.route_budget), indent=2))
+        print(json.dumps(recommend(accounts[args.account], *inputs, route_budget=args.route_budget, topic_weight=args.topic_weight), indent=2))
