@@ -1,6 +1,6 @@
 # What gets recommended on Telegram?
 
-[Run the feed simulator](#run-the-feed-simulator) · [Read the findings as a standalone post](findings.md)
+[Candidate retrieval](src/retrieval.py) → [Ranking and feed assembly](src/feed.py) · [Run the simulator](#run-the-feed-simulator) · [Read the findings as a standalone post](findings.md)
 
 We tracked **9,572 Telegram posts** across three accounts. Within the same 60 channels, **57% of recommended posts used bold text**, compared with **45% of other posts** from those channels. Paragraph breaks showed an even larger gap (89% vs. 75%). Video was slightly less common in recommendations (13% vs. 14%).
 
@@ -123,3 +123,15 @@ A’s first three results are “Stablecoin supply rises”, “Exchange volumes
 The 0.10 bonus and two-post cap are illustrative design choices. The combined score is an ordering value. Only the base model was evaluated on held-out channels (ROC AUC 0.78 for an appearance on either account). We have no measurements of Telegram’s internal weights or per-reader relevance scores. The simulator imposes no quota for unsubscribed channels.
 
 Edit the [example inputs](experiments/feed-demo.json) or supply your own with `--input scenario.json --account NAME --limit 10`. [Feed code](src/feed.py) · [Base model](src/rank.py) · [Architecture hypotheses](architecture.md)
+
+### Follow a post from the catalog to the feed
+
+The catalog indexes posts by channel and topic. After excluding seen posts and muted channels, three routes retrieve recent posts from subscribed channels, posts on topics the account follows, and recent posts across all channels. Each route keeps its newest eligible candidates up to a configurable budget. A post found by several routes enters scoring once. The JSON field `retrieved_by` lists every route that returned it.
+
+```sh
+python3 src/feed.py --account reader-a --compare reader-b --route-budget 2
+```
+
+With two slots per route, “Exchange volumes this week” reaches the crypto reader through the topic route alone. For the bond reader it falls outside the retrieval budget and never reaches the ranker. Both readers can receive “Stablecoin supply rises” through the recent-post route. Overlapping routes can leave fewer than five distinct results.
+
+The route design and budgets are experimental. The observations reveal which posts arrived, while the server’s unseen candidate lists and selection rules remain unknown.
