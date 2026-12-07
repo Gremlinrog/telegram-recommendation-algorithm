@@ -10,6 +10,12 @@ We tracked **9,572 Telegram posts** across three accounts. Within the same 60 ch
 
 Recommended posts were also longer. Averaging the median length within each channel gave 840 characters for recommended posts and 567 for history-only posts. “History only” means the post never appeared in our recorded feeds. Posts could differ in age, so these gaps alone cannot establish what affects ranking.
 
+## How much of the feed came from outside existing subscriptions?
+
+**97.5% of observed recommendations came from channels the receiving account had not joined** (5,035 of 5,163 unique account–post pairs). The shares were 95.7% on account A, 99.6% on B and 98.0% on Gremlin. Each post counts once per account. Subscriptions could still help Telegram identify related channels. This study measures where posts came from and leaves the influence of subscriptions on ranking open.
+
+[Download the standalone findings](https://raw.githubusercontent.com/Gremlinrog/telegram-recommendation-algorithm/main/data/subscription-findings.md) · [View the counts and methodology](data/subscription-findings.md)
+
 ## Findings across all 9,572 posts
 
 Three accounts received 4,654 distinct recommendations from 2,746 channels. Six history scans of 60 channels returned 5,037 distinct posts. We counted the 119 posts present in both sources once in the full collection.
